@@ -12,11 +12,11 @@ jobs:
         with: {python-version: '3.12'}
       - run: pip install -q 'misaki[zh]>=0.9' onnxruntime numpy scipy av huggingface_hub
       - run: |
-          for i in 1 2 3 4 5 6; do python -c "from huggingface_hub import snapshot_download as s;s('onnx-community/Kokoro-82M-v1.1-zh-ONNX',local_dir='m',allow_patterns=['onnx/model.onnx','voices/zf_001.bin','config.json'])" && break; sleep $((RANDOM%60+60)); done
-      - run: python voix.py ${{matrix.l}} m sortie/voix/${{matrix.l}}-f zf_001 4
+          for i in 1 2 3 4 5 6; do python -c "from huggingface_hub import snapshot_download as s;s('onnx-community/Kokoro-82M-v1.1-zh-ONNX',local_dir='m',allow_patterns=['onnx/model.onnx','voices/zm_010.bin','config.json'])" && break; sleep $((RANDOM%60+60)); done
+      - run: python voix.py ${{matrix.l}} m sortie/voix/${{matrix.l}}-h zm_010 4
       # une branche nouvelle par langue : la branche principale n'est jamais touchée ici
       - run: |
-          cd sortie; git init -q -b voix-${{matrix.l}}-f
+          cd sortie; git init -q -b voix-${{matrix.l}}-h
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A; git commit -qm "Voix ${{matrix.l}}"
-          for i in 1 2 3 4 5; do git push -q "https://x-access-token:${{github.token}}@github.com/${{github.repository}}" voix-${{matrix.l}}-f && exit 0; sleep 20; done; exit 1
+          for i in 1 2 3 4 5; do git push -q "https://x-access-token:${{github.token}}@github.com/${{github.repository}}" voix-${{matrix.l}}-h && exit 0; sleep 20; done; exit 1
